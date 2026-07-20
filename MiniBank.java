@@ -35,10 +35,10 @@ public class MiniBank {
             int choice = scanner.nextInt();
 
             String message = switch (choice) {
-                case 1 -> "Open Account — ";
-            case 2 -> "Deposit — ";
-                case 3 -> "Withdraw — ";
-                case 4 -> "Transfer — ";
+                case 1 -> "Open Account —  to be implemented in a later lab";
+            case 2 -> "Deposit — to be implemented in a later lab ";
+                case 3 -> "Withdraw — to be implemented in a later lab ";
+                case 4 -> "Transfer — to be implemented in a later lab ";
                 case 5 -> "Goodbye! Thanks for using MiniBank.";
                 case 6 -> "Working Hours: 9:00 AM to 5:00 PM";
                 default -> "Invalid menu number. Please try again.";
