@@ -13,14 +13,14 @@ public class TolBooth {
 
         while (true) {
             System.out.print("Enter vehicle number (or done to finish): ");
-            String number = scanner.nextLine().trim();
+            String number = sc.nextLine().trim();
 
             if (number.equalsIgnoreCase("done")) {
                 break;
             }
 
             System.out.print("Enter vehicle type (bike/car/truck): ");
-            String type = scanner.nextLine().trim().toLowerCase();
+            String type = sc.nextLine().trim().toLowerCase();
 
             Vehicle vehicle = new Vehicle(number, type);
 

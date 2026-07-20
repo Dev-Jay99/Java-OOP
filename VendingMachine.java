@@ -5,7 +5,7 @@ public class VendingMachine {
         ONE, TWO, FIVE, TEN
     }
 
-    public static void main(String[] args) {
+    public static void main(String args[]) {
         final int price = 15;
         int total = 0;
         Scanner sc = new Scanner(System.in);
@@ -13,7 +13,7 @@ public class VendingMachine {
 
         while (total < price) {
             System.out.print("Enter coin (ONE/TWO/FIVE/TEN): ");
-            String input = scanner.nextLine().toUpperCase();
+            String input = sc.nextLine().toUpperCase();
 
             Coin coin;
             try {
