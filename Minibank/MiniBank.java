@@ -20,6 +20,44 @@ public class MiniBank {
         System.out.println("Application Header: " + bankInfo);
         System.out.println("========================================");
 
+        Customer[] customers = new Customer[2];
+        customers[0] = new Customer("Riya", "riya@email.com", "9876543210");
+        customers[1] = new Customer("Aarav", "aarav@email.com", "9123456780");
+
+        System.out.println("\nCustomer Details");
+        for (Customer customer : customers) {
+            System.out.println(customer.getCustomerId() + " | " + customer.getName() + " | " + customer.getEmail());
+        }
+
+        Account[] accounts = new Account[3];
+        accounts[0] = new Account("Jay", 5000);
+        accounts[1] = new Account("Yug", 3000);
+        accounts[2] = new Account("Aryan");
+
+        System.out.println("\nTransaction Demo");
+        System.out.println("Initial balance: Rs. " + accounts[0].getBalance());
+
+        accounts[0].deposit(2000);
+        System.out.println("After deposit(2000): Rs. " + accounts[0].getBalance());
+
+        boolean firstWithdraw = accounts[0].withdraw(3000);
+        System.out.println("After withdraw(3000): Rs. " + accounts[0].getBalance() + " | success=" + firstWithdraw);
+
+        boolean secondWithdraw = accounts[0].withdraw(10000);
+        System.out.println("After withdraw(10000): Rs. " + accounts[0].getBalance() + " | success=" + secondWithdraw);
+
+        accounts[1].deposit(500);
+        accounts[1].withdraw(1000);
+        accounts[1].withdraw(1000);
+
+        accounts[2].deposit(1500);
+        accounts[2].withdraw(2000);
+
+        System.out.println("\nAccount Balance Demo");
+        for (Account account : accounts) {
+            System.out.println(account.getAccountNumber() + " | " + account.getOwnerName() + " | Balance: Rs. " + account.getBalance());
+        }
+
         boolean running = true;
 
         while (running) {
@@ -32,7 +70,14 @@ public class MiniBank {
             System.out.println("6. Working Hours");
             System.out.print("Enter your choice: ");
 
+            if (!scanner.hasNextInt()) {
+                System.out.println("Invalid menu number. Please try again.");
+                scanner.nextLine();
+                continue;
+            }
+
             int choice = scanner.nextInt();
+            scanner.nextLine();
 
             String message = switch (choice) {
                 case 1 -> "Open Account —  to be implemented in a later lab";

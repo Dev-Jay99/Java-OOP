@@ -16,12 +16,7 @@ public class VendingMachine {
             String input = sc.nextLine().toUpperCase();
 
             Coin coin;
-            try {
-                coin = Coin.valueOf(input);
-            } catch (IllegalArgumentException e) {
-                System.out.println("Invalid coin");
-                continue;
-            }
+            
 
             int value = switch (coin) {
                 case ONE -> 1;
